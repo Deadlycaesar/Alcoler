@@ -1,5 +1,5 @@
 {
-  "revision": 35,
+  "revision": 36,
   "rules": {
     "modelRules": [
       {
@@ -639,7 +639,7 @@
         }
       },
       {
-        "modelMatch": ".*gpt-(?:6-astra|6\\.1-(?:sol|terra)|6\\.2-(?:astra|sol))(?:[.\\-:/\\[].*)?",
+        "modelMatch": ".*gpt-(?:6-astra|6\\.1-(?:sol|terra)|6\\.2-(?:astra|sol)|6\\.3-astra)(?:[.\\-:/\\[].*)?",
         "config": {
           "properties": {
             "contextWindow": 1050000,
@@ -663,6 +663,17 @@
             },
             "maxOutputTokens": {
               "max": 128000
+            }
+          }
+        }
+      },
+      {
+        "modelMatch": ".*gpt-6\\.3-astra(?:[.\\-:/\\[].*)?",
+        "config": {
+          "properties": {
+            "inputFormat": {
+              "supportsVideo": true,
+              "supportsAudio": true
             }
           }
         }
@@ -2515,7 +2526,7 @@
         }
       },
       {
-        "modelMatch": ".*gpt-(?:6-astra|6\\.2-(?:astra|sol))(?:[.\\-:/\\[].*)?",
+        "modelMatch": ".*gpt-(?:6-astra|6\\.2-(?:astra|sol)|6\\.3-astra)(?:[.\\-:/\\[].*)?",
         "apiTypeMatch": "openai-responses",
         "config": {
           "optionSpecs": {
@@ -3643,7 +3654,7 @@
         }
       },
       {
-        "modelMatch": ".*gpt-(?:6-astra|6\\.2-(?:astra|sol))(?:[.\\-:/\\[].*)?",
+        "modelMatch": ".*gpt-(?:6-astra|6\\.2-(?:astra|sol)|6\\.3-astra)(?:[.\\-:/\\[].*)?",
         "apiTypeMatch": "anthropic-messages",
         "baseUrlMatch": "https://openrouter\\.ai/api(?:/v1)?/?",
         "config": {
@@ -5872,6 +5883,7 @@
           "baseUrl": "https://api.openai.com/v1"
         },
         "builtinModelIds": [
+          "gpt-6.3-astra",
           "gpt-6.2-astra",
           "gpt-6.2-sol",
           "gpt-6-astra",
@@ -5982,6 +5994,7 @@
         },
         "builtinModelIds": [
           "anthropic/claude-fable-5.1",
+          "openai/gpt-6.3-astra",
           "openai/gpt-6.2-astra",
           "openai/gpt-6.2-sol",
           "openai/gpt-6-astra",
@@ -6159,6 +6172,7 @@
           "baseUrl": "https://opencode.ai/zen/v1"
         },
         "builtinModelIds": [
+          "gpt-6.3-astra",
           "gpt-6.2-astra",
           "gpt-6.2-sol",
           "gpt-6-astra",

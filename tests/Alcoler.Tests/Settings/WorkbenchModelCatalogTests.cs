@@ -47,6 +47,7 @@ public sealed class WorkbenchModelCatalogTests
     [InlineData("gpt-6.1-terra")]
     [InlineData("gpt-6.2-astra")]
     [InlineData("gpt-6.2-sol")]
+    [InlineData("gpt-6.3-astra")]
     public void Defaults_Gpt6CatalogModelsUseGpt6Catalog(string modelId)
     {
         var provider = new WorkbenchProviderConfig("openai-responses", "https://api.openai.com/v1", null, []);
@@ -58,6 +59,37 @@ public sealed class WorkbenchModelCatalogTests
         Assert.True(properties.SupportsPdf);
         Assert.True(properties.SupportsJsonSchemaOutput);
         Assert.Equal(["low", "medium", "high", "xhigh", "max"], properties.ReasoningLevels);
+    }
+
+    [Fact]
+    public void Defaults_Gpt63AstraSupportsAudioVideoAndReasoningMappings()
+    {
+        var openai = new WorkbenchProviderConfig("openai-responses", "https://api.openai.com/v1", null, []);
+        var properties = WorkbenchModelCatalog.Defaults(openai, "gpt-6.3-astra");
+
+        Assert.True(properties.SupportsImage);
+        Assert.True(properties.SupportsVideo);
+        Assert.True(properties.SupportsAudio);
+        Assert.True(properties.SupportsPdf);
+        Assert.True(properties.SupportsGzipRequests);
+        var openaiReasoning = ModelOptionMapping.Evaluate(properties.ReasoningMapping!, "xhigh");
+        Assert.Equal("xhigh", openaiReasoning["reasoning"]!["effort"]!.GetValue<string>());
+
+        var openrouter = new WorkbenchProviderConfig("anthropic", "https://openrouter.ai/api", null, [], TemplateId: "openrouter");
+        var openrouterProperties = WorkbenchModelCatalog.Defaults(openrouter, "openai/gpt-6.3-astra");
+        var openrouterReasoning = ModelOptionMapping.Evaluate(openrouterProperties.ReasoningMapping!, "high");
+        Assert.Equal("high", openrouterReasoning["output_config"]!["effort"]!.GetValue<string>());
+    }
+
+    [Theory]
+    [InlineData("openai", "gpt-6.3-astra")]
+    [InlineData("openrouter", "openai/gpt-6.3-astra")]
+    [InlineData("opencode-zen-responses", "gpt-6.3-astra")]
+    public void Templates_IncludeGpt63Astra(string templateId, string modelId)
+    {
+        var template = Assert.Single(WorkbenchModelCatalog.Templates, template => template.Id == templateId);
+
+        Assert.Contains(modelId, template.ModelIds);
     }
 
     [Theory]
